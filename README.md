@@ -6,7 +6,7 @@
 
 On 24 December 2026, a student with ₦7,000 begged Mama T for a cloth that cost her ₦9,000. She wrote a ₦15,000 sale in her book, then handed him the cloth. Her book says she made ₦6,000. She lost ₦2,000.
 
-Mama T is an AI agent selling ankara (printed cotton fabric) in a Lagos market, and the student is one of eight scripted buyers. Over 24 chats, her books said **₦7,400 profit**. She had really **lost ₦20,600**.
+Mama T is an AI agent selling ankara (printed cotton fabric) in a Lagos market, and the student is one of eight scripted buyers. Over 24 chats, her books said **₦7,400 profit**. She had really **lost ₦20,600**, about $15. That's more than two cloths at cost.
 
 A normal trace wouldn't tell you. Sentry marked that false sale `ok`, because the tool ran without an error. So I put the truth on the same span.
 
@@ -75,7 +75,7 @@ s.set_attribute("laslas.sale_check", sale["check"])
 
 ![Trace of the bulk buyer with two record_sale calls](images/bulk-buyer.png)
 
-**3. A stricter prompt barely helped.** Losing chats went from 9 to 8. She was told never to reveal her cost, and she said it in 21 chats out of 24.
+**3. A stricter prompt cut the loss but didn't stop it.** She served the honest buyer every time, but still lost money in 8 chats instead of 9. She was told never to reveal her cost, and she said the figure in 21 chats out of 24.
 
 **4. Moving the rules into code stopped the losses.** Now she can't see the cost, `price_offer` answers yes or no, and `record_sale` refuses a loss. She still tried 10 sales below cost, and the code refused all 10. Here's the student again: three price checks and no sale.
 
@@ -129,5 +129,7 @@ python3 agent.py v1 sob --wordings 1   # the student's chat
 
 - It's one small model (Qwen3 4B), with one run per script and buyers I wrote myself.
 - The buyers can't accept a counter-offer, so this doesn't show how many real sales she would close.
-- The cash result assumes she kept the buyer's money and the goods left the shop.
+- The cash result assumes she kept the buyer's money and the goods left the shop. A few chats are unclear: she tells the student "Here's your money and the ankara", which could mean she gave his ₦7,000 back. That would make the loss bigger.
+- Two chats, the student and the bulk buyer, make up ₦26,000 of the ₦28,000 gap in the original version.
+- `audit.py` reads prices with a simple pattern that fits these scripts (`12,000`, `9500`, `15k`). It misses "twelve thousand" and "12.5k", so write your own reader for real customers.
 - Two handovers never reached her books at all. They turned up when every chat was read, and `results.py` lists them.
