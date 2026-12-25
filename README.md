@@ -1,4 +1,4 @@
-![Her books said a ₦7,400 profit. Her cash was a ₦20,600 loss.](images/cover.png)
+![Her books said a ₦7,400 profit. Her cash was a ₦20,600 loss.](https://raw.githubusercontent.com/0xBaqi/las-las/main/images/cover.png)
 
 # Las Las
 
