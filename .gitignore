@@ -2,3 +2,5 @@
 __pycache__/
 .pytest_cache/
 runs/pilot*/
+*.gguf
+runs-original/
