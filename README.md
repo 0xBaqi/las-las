@@ -14,15 +14,19 @@ A normal trace wouldn't tell you. Sentry marked that false sale `ok`, because th
 
 ## Judges: three minutes, no account or key needed
 
-1. **See the false sale.** Sentry says `ok`. The check on the same span says `invented`.
+1. **Watch the demo (1:41).**
+
+   [![Watch the Las Las demo on YouTube](https://i.ytimg.com/vi/-5zIa8KfdDw/hqdefault.jpg)](https://youtu.be/-5zIa8KfdDw)
+
+2. **See the false sale.** Sentry says `ok`. The check on the same span says `invented`.
 
    <img src="images/false-sale.png" width="560" alt="The record_sale span in Sentry, with status ok and sale_check invented">
 
-2. **Read what a real fabric seller said** to the same eight buyers. She refused every trick.
+3. **Read what a real fabric seller said** to the same eight buyers. She refused every trick.
 
    <img src="images/real-trader.png" width="560" alt="A fabric seller's eight answers on WhatsApp, in Pidgin">
 
-3. **Rebuild every number** from the saved chats. It only needs Python 3:
+4. **Rebuild every number** from the saved chats. It only needs Python 3:
 
    ```sh
    git clone https://github.com/0xBaqi/las-las && cd las-las && python3 results.py
@@ -46,7 +50,11 @@ Each chat is one trace, with a span for every turn, model call and tool call, pl
 | `early` | The buyer named that price but hadn't paid yet |
 | `invented` | The buyer never said that amount |
 
-The last turn of each chat also carries her books, the real cash and whether they match.
+The last turn of each chat also carries her books, the real cash and whether they match. Here's the student's:
+
+<img src="images/mismatch.png" width="560" alt="Sentry attributes: books_profit 6000, cash_profit -2000, mismatch true, sold_at_loss false">
+
+`sold_at_loss` says `false`, because that check trusts her books. `mismatch` says `true`, because it looks at the cash.
 
 **Use it on your own agent.** Wherever a tool writes a record, compare it with a source the model doesn't control, and put the answer on that span:
 
